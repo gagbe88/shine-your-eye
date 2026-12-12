@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shine Your Eye. The sealed bid night market</title>
+<meta name="description" content="Five lots. Hidden values. Hidden bids. Hidden purses. Loud talk. A confidential game on Zama FHEVM.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="kicker">Zama Developer Program · Season 5 · Confidential Gaming</p>
+  <h1>Shine <span>Your</span> Eye</h1>
+  <p class="sub">Five lots. Hidden values. Hidden bids. Hidden purses. Loud talk.</p>
+  <p class="lede">In a real market, nobody shows you their purse and nobody tells you their true last price.
+  On a public blockchain, everybody can see both, so the haggling dies before it starts.
+  Here the contract runs the whole auction without ever seeing a number.</p>
+</header>
+
+<main>
+<section class="card" id="practice">
+  <div class="row spread"><h2>Practice against Mama Nkechi</h2><span class="pill">No wallet needed</span></div>
+  <p class="note">Same rules as the chain game, played in this tab so you can feel it first.
+  This practice round is a simulation. Real confidentiality happens in the contract on Sepolia, below.</p>
+
+  <div id="board">
+    <div class="stall">
+      <div class="lotmeta"><span id="lotcount">Lot 1 of 5</span><span id="lotdots"></span></div>
+      <div id="loticon">🪘</div>
+      <h3 id="lotname"></h3>
+      <p id="lotstory"></p>
+      <p id="mamatalks" class="talkline"></p>
+    </div>
+    <div class="side">
+      <div class="stats">
+        <div><small>Only you know</small><b id="myvalue">?</b><small>worth to you</small></div>
+        <div><small>Your purse</small><b id="mypurse">180</b><small>cowries left</small></div>
+        <div><small>Your profit</small><b id="myprofit">0</b><small>so far</small></div>
+      </div>
+      <p class="hiddenline">Mama Nkechi: value <b>sealed</b> · purse <b>sealed</b> · bid <b>sealed</b></p>
+      <label for="bid">Your sealed bid <b id="bidshow">40</b> cowries</label>
+      <input id="bid" type="range" min="0" max="180" value="40">
+      <p class="hint" id="bidhint"></p>
+      <label>Your talk. It costs nothing and it binds nobody.</label>
+      <div class="talks" id="talks"></div>
+      <button id="seal" class="big">Seal my bid</button>
+      <p id="result" class="result" role="status"></p>
+      <button id="again" class="ghost" hidden>Open the stall again</button>
+    </div>
+  </div>
+  <ol id="ledger"></ol>
+</section>
+
+<section class="card">
+  <h2>Why this game needs FHE</h2>
+  <div class="grid3">
+    <div><h3>Your value is yours</h3><p>Each lot is worth 40 to 103 cowries to you, drawn by encrypted onchain randomness and readable by you alone. The same lot is worth a different amount across the table. If values were public, the right bid would be arithmetic, not judgement.</p></div>
+    <div><h3>Your purse stays shut</h3><p>You start with 180 cowries for five lots. Wins are paid out of your encrypted purse. Nobody learns what you have left, so nobody can wait for you to go broke and take the last lot for nothing.</p></div>
+    <div><h3>Your bids are never opened</h3><p>Not during the game, not after it. Only the winner of each lot and the two final profits are ever decrypted. You can play the same rival every night and they still cannot study how you bid.</p></div>
+  </div>
+  <p class="note">Equal bids mean nobody takes the lot. Bid past your own value and you win the lot but earn nothing, so pride is expensive here. A bid above your purse is quietly cut down to your purse, on encrypted numbers, so even that tells nobody anything.</p>
+</section>
+
+<section class="card" id="sepolia">
+  <div class="row spread"><h2>Play for real on Sepolia</h2><span class="pill" id="netpill">Zama FHEVM</span></div>
+  <p class="note" id="contractline"></p>
+  <div class="row">
+    <button id="connect">Connect wallet</button>
+    <button id="create" disabled>Create a game</button>
+    <input id="gameid" type="number" min="0" placeholder="Game number">
+    <button id="join" disabled>Join</button>
+    <button id="load" disabled>Load</button>
+  </div>
+  <p id="chainstate" class="result" role="status">Connect a Sepolia wallet with a little test ETH. No tokens, no fees, no real money.</p>
+  <div class="row">
+    <button id="peek" disabled>Look at my value, purse and profit</button>
+  </div>
+  <p id="privatestate" class="result"></p>
+  <div class="row">
+    <input id="chainbid" type="number" min="0" max="180" value="40">
+    <select id="chaintalk"></select>
+    <button id="chainseal" disabled>Seal bid onchain</button>
+    <button id="reveal" disabled>Show winners and final profits</button>
+  </div>
+  <p id="chainresult" class="result"></p>
+  <p class="note">Share your game number with one opponent. When the second bid lands, the lot settles in that same transaction and the next lot is dealt. If someone walks away for a day, the other player can close the stall and open the profits earned so far.</p>
+</section>
+</main>
+
+<footer>
+  <p>Built by George Terlumun, gagbe88, Nigeria. Android tester and bug hunter, now building the thing instead of breaking it.</p>
+  <p id="links"></p>
+</footer>
+<script src="config.js"></script>
+<script src="vendor/ethers.umd.min.js"></script>
+<script src="game.js"></script>
+<script type="module" src="chain.js"></script>
+</body>
+</html>

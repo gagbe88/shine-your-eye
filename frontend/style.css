@@ -1,0 +1,41 @@
+:root{--bg:#141021;--card:#1e1733;--ink:#f6ecd9;--muted:#c3b49a;--gold:#f2b544;--teal:#2ec4a6;--red:#e4572e;--line:#3a2f5c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -100px,#3a2566,var(--bg));color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif}
+header,main,footer{max-width:980px;margin:auto;padding:24px 20px}
+header{text-align:center;padding-top:8px}
+.lamps{display:flex;justify-content:space-between;padding:0 10px}
+.lamps i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px 6px #f2b54488}
+.lamps i:nth-child(even){background:var(--teal);box-shadow:0 0 18px 6px #2ec4a688;margin-top:14px}
+.lamps i:nth-child(3n){background:var(--red);box-shadow:0 0 18px 6px #e4572e88}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font:600 12px system-ui;color:var(--gold);margin-top:26px}
+h1{font-size:clamp(44px,9vw,82px);margin:4px 0;line-height:1}h1 span{color:var(--gold);font-style:italic}
+.sub{font-size:21px;color:var(--teal);margin:6px}.lede{max-width:700px;margin:14px auto;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 18px 50px #0006}
+h2{margin:0 0 10px;font-size:28px}h3{margin:6px 0}
+.pill{font:600 12px system-ui;background:#2ec4a622;color:var(--teal);border:1px solid var(--teal);padding:5px 11px;border-radius:99px}
+.note,.hint{color:var(--muted);font-size:15px}
+#board{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px}
+@media(max-width:760px){#board,.grid3{grid-template-columns:1fr}}
+.stall{background:linear-gradient(180deg,#2b1d4d,#1a1230);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.lotmeta{display:flex;justify-content:space-between;font:600 13px system-ui;color:var(--gold)}
+#loticon{font-size:92px;line-height:1.25;filter:drop-shadow(0 12px 18px #0009)}
+#lotname{font-size:26px}#lotstory{color:var(--muted)}
+.talkline{background:#f2b54418;border-left:4px solid var(--gold);padding:10px 14px;text-align:left;border-radius:8px;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:#141021;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:32px;color:var(--gold)}.stats small{color:var(--muted);font:12px system-ui}
+.hiddenline{color:var(--muted);font-size:15px}.hiddenline b{color:var(--teal)}
+label{display:block;margin:16px 0 6px;font:600 14px system-ui}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px}
+input,select{background:#141021;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:15px system-ui}
+.talks{display:flex;flex-wrap:wrap;gap:8px}
+.talks button{background:#141021;color:var(--muted);border:1px solid var(--line)}
+.talks button.on{color:#141021;background:var(--gold);border-color:var(--gold);font-weight:700}
+button{background:var(--teal);color:#0b201b;border:0;border-radius:11px;padding:12px 18px;font:700 15px system-ui;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.12)}button:disabled{opacity:.38;cursor:not-allowed}
+.big{width:100%;margin-top:18px;background:var(--gold);color:#2a1a02;font-size:18px;padding:16px}
+.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);width:100%}
+.result{min-height:28px;font-size:17px}.result b{color:var(--gold)}
+#ledger{color:var(--muted);padding-left:22px}#ledger b{color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid3 p{color:var(--muted);font-size:15.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.spread{justify-content:space-between}
+a{color:var(--teal)}footer{text-align:center;color:var(--muted);font-size:15px}code{color:var(--gold);word-break:break-all}
